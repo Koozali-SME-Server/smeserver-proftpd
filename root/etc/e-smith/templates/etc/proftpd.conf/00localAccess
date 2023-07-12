@@ -1,0 +1,9 @@
+{
+    # Work out local access specification
+    use esmith::NetworksDB;
+
+    my $ndb = esmith::NetworksDB->open_ro();
+    @local_access = $ndb->local_access_spec;
+
+    return "";
+}

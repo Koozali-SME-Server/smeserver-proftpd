@@ -1,0 +1,41 @@
+{
+    	#check if TLS is enabled
+        if (($ftp{TLSEnable} || 'on') eq 'on') {
+
+        #check if TLS is required: values "on", "off"
+        #if "on" normal ftp connections are dropped
+        my $tlsrequired = $ftp{'TLSRequired'} || "on";
+        my $tlsclient = $ftp{'TLSVerifyClient'} || "off";
+        #use the same crt and key of httpd
+        my $defaultcrt = "/home/e-smith/ssl.crt/${SystemName}.${DomainName}.crt";
+        my $defaultkey = "/home/e-smith/ssl.key/${SystemName}.${DomainName}.key";
+
+        my $crt = $modSSL{'crt'} || $defaultcrt;
+        $crt = $defaultcrt unless -e $crt;
+        my $key = $modSSL{'key'} || $defaultkey;
+        $key = $defaultkey unless -e $key;
+
+        my $chain_file = $modSSL{CertificateChainFile} ||
+        "# no chain cert";
+	$chain_file = "# no chain cert" unless -e $chain_file;
+
+        $chain_file = ( $chain_file eq "# no chain cert" )? $chain_file  : "TLSCertificateChainFile $chain_file";
+
+    	$OUT .= <<SSL_END;
+
+<IfModule mod_tls.c>
+TLSEngine                  on
+TLSLog                     /var/log/proftpd/tls.log
+TLSProtocol                TLSv1.1 TLSv1.2
+TLSOptions                 NoCertRequest AllowClientRenegotiations
+TLSRSACertificateFile      $crt
+TLSRSACertificateKeyFile   $key
+$chain_file
+TLSVerifyClient            $tlsclient
+TLSRequired                $tlsrequired
+</IfModule>
+SSL_END
+
+	}
+}
+

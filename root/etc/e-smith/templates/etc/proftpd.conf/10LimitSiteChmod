@@ -1,0 +1,3 @@
+  <Limit SITE_CHMOD>{ # deny all chmod }
+    DenyAll
+  </Limit>

@@ -1,0 +1,4 @@
+MORE_DATA={ACCOUNTS_DENY_ALLOW_PUBLIC => 1}
+TEMPLATE_PATH="/etc/e-smith/pam/accounts.deny"
+OUTPUT_FILENAME="/etc/ftpusers"
+PERMS=0644

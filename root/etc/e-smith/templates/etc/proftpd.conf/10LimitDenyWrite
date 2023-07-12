@@ -1,0 +1,3 @@
+  <Limit WRITE>{ # deny all write access unless given explicitly }
+    DenyAll
+  </Limit>

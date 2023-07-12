@@ -1,0 +1,4 @@
+:{
+    my $access = $ftp{'access'} || 'private';
+    $OUT = ($access eq "public") ?  "allow" : "deny"
+}
