@@ -1,10 +1,10 @@
 # $Id: e-smith-proftpd.spec,v 1.16 2021/05/31 04:21:31 jpp Exp $
 
-Summary: e-smith specific proftpd configuration files and templates
-%define name e-smith-proftpd
+Summary: smeserver specific proftpd configuration files and templates
+%define name smeserver-proftpd
 Name: %{name}
 %define version 2.6.0
-%define release 16
+%define release 17
 Version: %{version}
 Release: %{release}%{?dist}
 License: GPL
@@ -20,6 +20,9 @@ Requires: iptables
 AutoReqProv: no
 
 %changelog
+* Mon Mar 11 2024 rename-e-smith-pkg.sh by Trevor Batley <trevor@batley.id.au> 2.6.0-17.sme
+- Rename to smeserver-proftpd [SME: 12359]
+
 * Wed Jul 12 2023 cvs2git.sh aka Brian Read <brianr@koozali.org> 2.6.0-16.sme
 - Roll up patches and move to git repo [SME: 12338]
 
@@ -583,6 +586,7 @@ AutoReqProv: no
 * Fri Dec  1 2000 Adrian Chung <adrianc@e-smith.com>
 - initial release
 
+Provides: e-smith-proftpd
 %description
 Configuration files and templates for the ProFTPd ftp server.
 

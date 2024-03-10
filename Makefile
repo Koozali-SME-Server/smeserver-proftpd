@@ -1,6 +1,6 @@
-# Makefile for source rpm: e-smith-proftpd
+# Makefile for source rpm: smeserver-proftpd
 # $Id: Makefile,v 1.1 2016/02/05 21:57:24 stephdl Exp $
-NAME := e-smith-proftpd
+NAME := smeserver-proftpd
 SPECFILE = $(firstword $(wildcard *.spec))
 
 define find-makefile-common
