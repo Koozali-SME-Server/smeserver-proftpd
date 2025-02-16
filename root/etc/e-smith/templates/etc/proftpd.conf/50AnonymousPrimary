@@ -3,7 +3,7 @@
 # How to handle anonymous FTP logins: chroot to the Primary
 # i-bay files directory.
 #------------------------------------------------------------
-	return "" if ($ftp{DisableAnonymous} || 'no') eq 'yes';
+	return "" if ($ftp{DisableAnonymous} || 'yes') eq 'yes';
 
 	$OUT = << 'EOF';
 <Anonymous /home/e-smith/files/ibays/Primary/files>

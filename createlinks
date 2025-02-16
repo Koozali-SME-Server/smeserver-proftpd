@@ -2,8 +2,6 @@
 
 use esmith::Build::CreateLinks qw(:all);
 
-safe_symlink("proftpd", "root/var/service/ftp");
-
 templates2events("/etc/logrotate.d/proftpd", qw(
 	bootstrap-console-save
 	smeserver-proftpd-update
@@ -40,6 +38,13 @@ templates2events("/etc/proftpd.conf", qw(
 	smeserver-proftpd-update
 	ssl-update
 	));
+
+templates2events("/usr/lib/systemd/system/ftp.service.d/50koozali.conf", qw(
+        bootstrap-console-save
+        smeserver-proftpd-update
+        ssl-update
+        ));
+
 
 foreach my $event (qw(
     remoteaccess-update))

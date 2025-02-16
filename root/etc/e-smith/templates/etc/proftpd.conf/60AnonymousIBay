@@ -3,6 +3,7 @@
 # How to handle logins from information bay accounts: chroot to the
 # files part of the information bay directory.
 #------------------------------------------------------------
+    return "# Anonymous access disabled by default" unless(( $ftp{DisableAnonymous} || "yes") eq "yes");
 
     use esmith::AccountsDB;
     use Net::IPv4Addr qw(ipv4_parse);
@@ -56,8 +57,7 @@
 
 	# variables: $allow (IP), $pass (bool)
 
-	if ( ($ftp{DisableAnonymous} || 'no') ne 'yes' &&
-	     ($ibay->prop('DisableAnonymous') || 'no') ne 'yes' )
+	if ( ($ibay->prop('DisableAnonymous') || 'no') ne 'yes' )
 	{
 	    $OUT .= "\n";
 	    $OUT .= "<Anonymous /home/e-smith/files/ibays/$key/files>\n";

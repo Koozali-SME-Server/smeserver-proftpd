@@ -1,0 +1,10 @@
+[Service]
+Environment=
+Environment={
+$OUT  = "CONCURRENCYREMOTE=". ($ftp{Instances} || "40");
+$OUT .= " PER_IP_INSTANCES=". ($ftp{InstancesPerIP} || "4");
+$OUT .= " LOCALNAME=$SystemName.$DomainName";
+$OUT .= " LISTENIP=0";
+$OUT .= " PORT=". ($ftp{TCPPort} || "21");
+}
+

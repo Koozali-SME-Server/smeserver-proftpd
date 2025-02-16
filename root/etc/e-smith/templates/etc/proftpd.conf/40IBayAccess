@@ -32,7 +32,7 @@
 	$OUT .= "\n";
 	$OUT .= "<Directory /home/e-smith/files/ibays/$key/*>\n";
 	$OUT .= "    AllowOverwrite on\n";
-	$OUT .= "    GroupOwner shared\n";
+	$OUT .= "    GroupOwner ".$properties{'Group'}."\n";
 	$OUT .= "    Umask $umask\n";
 	$OUT .= "    <Limit WRITE>\n";
 	$OUT .= "        AllowAll\n";

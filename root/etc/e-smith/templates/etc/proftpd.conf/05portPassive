@@ -1,0 +1,6 @@
+{
+my $PassivePorts=$ftp{TCPPorts}||'49200:49999"';
+$PassivePorts=~ s/:/ /;
+$PassivePorts="49200 49999" if (index(',', $PassivePorts) != -1);
+$OUT= "PassivePorts             $PassivePorts\n";
+}
