@@ -60,8 +60,8 @@ foreach my $event (qw(
     smeserver-proftpd-update
     ))
 {
-    templates2events("/var/service/ftp/peers/0", $event);
-    templates2events("/var/service/ftp/peers/local", $event);
+    templates2events("/var/service/proftpd/peers/0", $event);
+    templates2events("/var/service/proftpd/peers/local", $event);
 }
 foreach my $event (qw(
     network-create
