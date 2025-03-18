@@ -80,4 +80,12 @@ templates2events("/etc/systemd/system-preset/49-koozali.preset", $event);
 event_link("systemd-reload", $event, "89");
 templates2events("/etc/rsyslog.conf", $event);
 
+$event = "dhparam-update";
+templates2events("/etc/proftpd.conf", $event);
+safe_symlink("try-restart", "root/etc/e-smith/events/$event/services2adjust/proftpd"); 
+
+$event = "smeserver-base-update";
+templates2events("/etc/proftpd.conf", $event);
+safe_symlink("try-restart", "root/etc/e-smith/events/$event/services2adjust/proftpd");
+
 exit 0;
