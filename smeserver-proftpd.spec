@@ -4,7 +4,7 @@ Summary: smeserver specific proftpd configuration files and templates
 %define name smeserver-proftpd
 Name: %{name}
 %define version 11.0.0
-%define release 10
+%define release 11
 Version: %{version}
 Release: %{release}%{?dist}
 License: GPL
@@ -26,6 +26,9 @@ Provides: e-smith-proftpd
 AutoReqProv: no
 
 %changelog
+* Thu Sep 25 2025 Jean-Philippe Pialasse <jpp@koozali.org> 11.0.0-11.sme
+- fix wrong parameter SFTPDHParamFile in place of TLSDHParamFile [SME: 13183]
+
 * Wed May 28 2025 Jean-Philippe Pialasse <jpp@koozali.org> 11.0.0-10.sme
 - fix proftpd used instead of ftp service [SME: 13015]
 
