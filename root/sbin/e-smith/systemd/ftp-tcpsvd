@@ -22,6 +22,6 @@
 
 use esmith::tcpsvd;
 
-esmith::tcpsvd::configure_peers('ftp');
+esmith::tcpsvd::configure_peers('ftp','/var/service/proftpd');
 
 exit(0);
